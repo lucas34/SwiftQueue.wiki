@@ -23,7 +23,8 @@ let tweetQueue = SwiftQueue(creators: [TweetJobCreator()])
 ### Insert job info to the queue
 
 ```swift
-JobBuilder(taskID: taskID, jobType: SendTweetJob.type)
+// Type is required to know which implementation of Job we should create
+JobBuilder(jobType: SendTweetJob.type)
         // Sending tweet will require internet. At least cellular. 
         // Will also be executed if connected to wifi.
         .internet(atLeast: .cellular)
