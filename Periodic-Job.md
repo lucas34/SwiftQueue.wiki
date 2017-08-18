@@ -1,9 +1,19 @@
-```
-JobBuilder(taskID: taskID, jobType: SendTweetJob.type)
-        .delay(inSecond: 1) // delay before execution
-        .deadline(date: deadline) // Will be canceled after a certain date
-        .persist(required: true) // See persistence section
-        .with(params: "Hello TweetWorld") // Add custom params
-        .retry(max: 5) // Number of retires if the job fail
-        .periodic(count: Int.max, interval: 5) // Auto repeat job. Wait 5 seconds between each run
+Create a task that will run periodically.
+
+```swift
+JobBuilder(jobType: CheckForTweet.type)
+        // Wait 10 seconds before first execution
+        .delay(inSecond: 10)
+        // Number if times you want to repeat the job (can be Int.max)
+        // Wait 30 seconds between each run
+        .periodic(count: 3, interval: 15)
         .schedule(queue: queue) // Add to queue
+```
+
+First execution will happen at least 10 seconds after adding to the queue. 
+
+       delay       1st       interval        2nd        interval        3rd
+       10 sec      run        15 sec         run         15 sec         run
+-----|----------|00000000|---------------|0000000000|---------------|0000000000|X
+     ^          ^        ^               ^          ^               ^          ^
+  Schedule     run      done             run        done           run        finish
