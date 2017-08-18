@@ -24,4 +24,4 @@ In case of error, the job will not be reschedule. You will need to add retry cou
 ### Deadline
 You can alternatively specify a time until the job can run.
 Execution will be stoped after the deadline
-> deadline(date: Date(...))
+> jobBuilder.deadline(date: Date(...))
