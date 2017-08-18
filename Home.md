@@ -20,11 +20,6 @@ You can also specify an identifier to your queue by using the convenience initia
 let tweetQueue = SwiftQueue(creators: [TweetJobCreator()])
 ```
 
-### Add job to the queue
-```swift
-let tweetQueue = SwiftQueue(creators: [TweetJobCreator()])
-```
-
 ### Insert job info to the queue
 
 ```swift
@@ -95,4 +90,18 @@ class SendTweetJob: Job {
 
 ### Last step, Linking
 
-TweetJobCreator
+```swift
+class TweetJobCreator: JobCreator {
+
+    func create(jobType: String, params: Any?) -> Job? {
+        // params as specified in JobBuilder.with()
+        if jobType == SendTweetJob.type, let message = params as? String  {
+            // Return our actual job.
+            return SendTweetJob(message: message)
+        } else {
+            // Nothing match
+            return nil
+        }
+    }
+}
+```
