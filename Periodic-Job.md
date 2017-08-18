@@ -12,8 +12,8 @@ JobBuilder(jobType: CheckForTweet.type)
 
 First execution will happen at least 10 seconds after adding to the queue. 
 ```
-       delay       1st       interval        2nd        interval        3rd
-       10 sec      run        15 sec         run         15 sec         run
+     delay       1st       interval        2nd        interval        3rd
+     10 sec      run        15 sec         run         15 sec         run
 ---|----------|00000000|---------------|0000000000|---------------|0000000000|X
    ^          ^        ^               ^          ^               ^          ^
 Schedule     run      done             run        done           run       finish
