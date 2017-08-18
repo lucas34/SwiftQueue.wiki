@@ -9,8 +9,7 @@ JobBuilder(jobType: CheckForTweet.type)
         .periodic(count: 3, interval: 15)
         .schedule(queue: queue) // Add to queue
 ```
-
-First execution will happen at least 10 seconds after adding to the queue. 
+Execution timeline for CheckForTweet
 ```
      delay       1st       interval        2nd        interval        3rd
      10 sec      run        15 sec         run         15 sec         run
