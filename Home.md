@@ -30,6 +30,7 @@ JobBuilder(taskID: taskID, jobType: SendTweetJob.type)
         // Content of your tweet. Can be a class, struct or anything
         .with(params: "Hello TweetWorld")
         // Retry maximum 5 times if the job fail before removing from the queue
+        // No retry by default
         .retry(max: 5)
         // Insert to queue
         .schedule(queue: queue)
@@ -105,3 +106,17 @@ class TweetJobCreator: JobCreator {
     }
 }
 ```
+
+## Persistance
+
+Sometimes we want to persist jobs across session. SwiftQueue comes with a default persister. When scheduled, the task will be store in user default. You can also create your own persister.
+
+```swift
+let tweetQueue = SwiftQueue(creators: [TweetJobCreator()], persister: UserDefaultsPersister())
+
+// By defaults, job are not persisted.
+// Set persist flag to true in your builder
+jobBuilder.persist(required: true)
+```
+
+That's it. 
