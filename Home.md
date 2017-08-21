@@ -12,9 +12,7 @@ pod 'SwiftQueue'
 In the following example we will create step by step tweet sending that use SwiftQueue to keep tweets ordering.
 
 ### Create your first Queue
-Each queue you will create will run independently.
-SwiftQueue only requires 1 argument, an array of creator. See Job Creation section.
-You can also specify an identifier to your queue by using the convenience initialiser
+SwiftQueueManager only requires 1 argument, an array of creator. See Job Creation section.
 
 ```swift
 let tweetQueueManager = SwiftQueueManager(creators: [TweetJobCreator()])
