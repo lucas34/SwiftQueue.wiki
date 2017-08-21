@@ -7,7 +7,7 @@ SwiftQueue is available on CocoaPod repository. There is no support for Carthage
 pod 'SwiftQueue'
 ``
 
-## Tweet sending job queue
+## Send tweet in order
 
 In the following example we will create step by step tweet sending that use SwiftQueue to keep tweets ordering.
 
