@@ -17,14 +17,14 @@ SwiftQueue only requires 1 argument, an array of creator. See Job Creation secti
 You can also specify an identifier to your queue by using the convenience initialiser
 
 ```swift
-let tweetQueue = SwiftQueue(creators: [TweetJobCreator()])
+let tweetQueueManager = SwiftQueueManager(creators: [TweetJobCreator()])
 ```
 
 ### Insert job info to the queue
 
 ```swift
 // Type is required to know which implementation of Job we should create
-JobBuilder(jobType: SendTweetJob.type)
+JobBuilder(type: SendTweetJob.type)
         // Sending tweet will require internet. At least cellular. 
         // Will also be executed if connected to wifi.
         .internet(atLeast: .cellular)
@@ -34,7 +34,7 @@ JobBuilder(jobType: SendTweetJob.type)
         // No retry by default
         .retry(max: 5)
         // Insert to queue
-        .schedule(queue: queue)
+        .schedule(manager: tweetQueueManager)
 ```
 
 ### Write your job execution code
@@ -95,9 +95,9 @@ class SendTweetJob: Job {
 ```swift
 class TweetJobCreator: JobCreator {
 
-    func create(jobType: String, params: Any?) -> Job? {
+    func create(type: String, params: Any?) -> Job? {
         // params as specified in JobBuilder.with()
-        if jobType == SendTweetJob.type, let message = params as? String  {
+        if type == SendTweetJob.type, let message = params as? String  {
             // Return our actual job.
             return SendTweetJob(message: message)
         } else {
