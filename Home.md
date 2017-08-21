@@ -25,6 +25,11 @@ let tweetQueueManager = SwiftQueueManager(creators: [TweetJobCreator()])
 ```swift
 // Type is required to know which implementation of Job we should create
 JobBuilder(type: SendTweetJob.type)
+        // Prevent adding the same job multiple times
+        .singleInstance(forId: String)
+        // Different group name will run in parallel
+        // But one by one for a group
+        .group(name: "tweet")
         // Sending tweet will require internet. At least cellular. 
         // Will also be executed if connected to wifi.
         .internet(atLeast: .cellular)
