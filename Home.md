@@ -8,8 +8,7 @@ pod 'SwiftQueue'
 ``
 
 ## Send tweet in order
-
-In the following example we will create step by step tweet sending that use SwiftQueue to keep tweets ordering.
+In this following example we will schedule job to send tweet. All jobs will run in sequence.
 
 ### Create your first Queue
 SwiftQueueManager only requires 1 argument, an array of creator. See Job Creation section.
