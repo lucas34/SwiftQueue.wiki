@@ -1,7 +1,7 @@
 SwiftQueue built on top of Operation and OperationQueue. Support multiple queues with concurrent run, failure/retry, persistence and more.
 
 ### Getting started
-SwiftQueue is available on CocoaPod repository. There is no support for Carthage yet.
+SwiftQueue is available on CocoaPod repository.
 
 ``
 pod 'SwiftQueue'
