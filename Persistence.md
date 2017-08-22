@@ -3,8 +3,7 @@ Sometimes we want to persist jobs across session. SwiftQueue comes with a defaul
 ```swift
 SwiftQueueManager(creators: [TweetJobCreator()], persister: UserDefaultsPersister())
 
-// By defaults, job are not persisted.
-// Set persist flag to true in your builder
+// By default, jobs are not persisted.
 jobBuilder.persist(required: true)
 ```
 
