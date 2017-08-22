@@ -54,7 +54,7 @@ class SendTweetJob: Job {
         self.tweetMessage = message
     }
 
-    func onRunJob(callback: JobResult) throws {
+    func onRun(callback: JobResult) throws {
         // Actual sending is happening here
         API.sendTweet(type: "TEXT", content: tweetMessage)
         .onSucess {
@@ -66,7 +66,7 @@ class SendTweetJob: Job {
         }
     }
 
-    func onError(error: Error) -> RetryConstraint {
+    func onRetry(error: Error) -> RetryConstraint {
        // When a job failed. Since we put retry(max: 5). 
        // This callback will be called at most 5 times
        // Specify if we still want to retry or not.
@@ -80,14 +80,8 @@ class SendTweetJob: Job {
         }
     }
 
-    func onComplete() {
-        // Job is removed from queue and successfully ran
-        // Update your UI or your database
-    }
-
-    func onCancel() {
-        // Job is removed from queue but the job failed.
-        // Can be due to deadline, retry count reach limit, or RetryConstraint.cancel
+    func onRemove(error: Error?) {
+        // Job is removed from queue
         // Update your UI or your database
     }
 }
