@@ -58,10 +58,10 @@ class SendTweetJob: Job {
         API.sendTweet(type: "TEXT", content: tweetMessage)
         .onSucess {
             // Notify job done without error
-            callback.onDone(error: nil)
+            callback.done(.success)
         }.onFail { error in
             // Job failed.
-            callback.onDone(error: error)
+            callback.done(.error(error))
         }
     }
 
@@ -79,7 +79,7 @@ class SendTweetJob: Job {
         }
     }
 
-    func onRemove(error: Error?) {
+    func onRemove(result: JobCompletion) {
         // Job is removed from queue
         // Update your UI or your database
     }
