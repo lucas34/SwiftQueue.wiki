@@ -61,7 +61,7 @@ class SendTweetJob: Job {
             callback.done(.success)
         }.onFail { error in
             // Job failed.
-            callback.done(.error(error))
+            callback.done(.fail(error))
         }
     }
 
