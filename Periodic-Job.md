@@ -3,10 +3,10 @@ Create a task that will run periodically.
 ```swift
 JobBuilder(jobType: CheckForTweet.type)
         // Wait 10 seconds before first execution
-        .delay(inSecond: 10)
+        .delay(time: 10)
         // Number if times you want to repeat the job (can be Int.max)
         // Wait 30 seconds between each run
-        .periodic(count: 3, interval: 15)
+        .periodic(limit: .limited(3), interval: 15)
         .schedule(queue: queue) // Add to queue
 ```
 Execution timeline for CheckForTweet
@@ -19,9 +19,9 @@ Schedule     run      done             run        done           run       finis
 ```
 
 ### Error handling
-In case of error, the job will not be reschedule. You will need to add retry count and RetryConstraint.Retry
+In case of error, the job will not be rescheduled by default. To do so, you will need to add `retry(Limit)`
 
 ### Deadline
-You can alternatively specify a time until the job can run.
+You can alternatively specify a time until when the job can run.
 Execution will be stoped after the deadline
 > jobBuilder.deadline(date: Date(...))
