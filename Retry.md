@@ -5,7 +5,8 @@ Jobs will only be retried by default, you will have to specify a retry count in 
 .retry(limit: .unlimited) // Retry until cancel
 ```
 
-`SwiftQueue` will invoke your implementation of `onRetry` with the current error encountered. If the error is due to a constraint like `DeadlineError` or `TaskAlreadyExist`. `onError` will NOT be called since there is no way for you to retry.
+`SwiftQueue` will invoke your implementation of `onRetry` with the current error encountered. 
+If the error is due to a constraint like `DeadlineError` or `TaskAlreadyExist`. `onError` will NOT be called since there is no way for you to retry.
 
 ```swift
 func onRetry(error: Error) -> RetryConstraint {
