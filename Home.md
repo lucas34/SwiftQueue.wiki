@@ -1,17 +1,23 @@
-`SwiftQueue` is built on top of Operation and OperationQueue. Support multiple queues with concurrent run, failure/retry, persistence and more.
+`SwiftQueue` is built on top of `Operation` and `OperationQueue`. It support multiple queues with concurrent run, failure/retry, persistence and more features.
 
 ### Getting started
-SwiftQueue is available on CocoaPod repository.
+`SwiftQueue` is available on `CocoaPod`, `Carthage` and `Swift Package Manager`.
 
+Cocoapod setup
 ``
 pod 'SwiftQueue'
 ``
 
+Carthage setup
+``
+github "lucas34/SwiftQueue"
+``
+
 ## Send tweet in order
-In this following example we will schedule job to send tweet. All jobs will run in sequence.
+In this following example we will schedule a job to send tweets. All jobs will run in sequence.
 
 ### Create your first Queue
-SwiftQueueManager only requires 1 argument, an array of creator. See Job Creation section.
+`SwiftQueueManager` requires only 1 argument: an array of `creator`. See Job Creation section.
 
 ```swift
 let tweetQueueManager = SwiftQueueManager(creators: [TweetJobCreator()])
@@ -31,10 +37,12 @@ JobBuilder(type: SendTweetJob.type)
         // Will also be executed if connected to wifi.
         .internet(atLeast: .cellular)
         // Content of your tweet. Can be a class, struct or anything
-        .with(params: "Hello TweetWorld")
+        .with(params: ["value": "Hello TweetWorld"])
         // Retry maximum 5 times if the job fail before removing from the queue
         // No retry by default
-        .retry(max: 5)
+        .retry(limit: .limited(5))
+        // Cancel the job if it's not completed after 60 seconds
+        .deadline(date: Date(timeIntervalSinceNow: 60))
         // Insert to queue
         .schedule(manager: tweetQueueManager)
 ```
@@ -46,10 +54,10 @@ class SendTweetJob: Job {
     
     public static let type = "SendTweetJob"
 
-    private let tweetMessage: String
+    private let tweetMessage: [String: Any]
 
     // Argument specified in JobBuilder.with()
-    required init(message: String) {
+    required init?(message: [String: Any]) {
         self.tweetMessage = message
     }
 
@@ -75,7 +83,7 @@ class SendTweetJob: Job {
             return RetryConstraint.cancel 
         } else {
             // Job will run again. Retry counter will decrease
-            return RetryConstraint.retry
+            return RetryConstraint.retry(delay: 0)
         }
     }
 
@@ -91,11 +99,11 @@ class SendTweetJob: Job {
 ```swift
 class TweetJobCreator: JobCreator {
 
-    func create(type: String, params: Any?) -> Job? {
+    func create(type: String, params: [String: Any]?) -> Job? {
         // params as specified in JobBuilder.with()
-        if type == SendTweetJob.type, let message = params as? String  {
+        if type == SendTweetJob.type {
             // Return our actual job.
-            return SendTweetJob(message: message)
+            return SendTweetJob(message: params)
         } else {
             // Nothing match
             return nil
