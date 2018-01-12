@@ -1,4 +1,4 @@
-By default, all jobs will run in sequence. You can decide to create multiple queues and run job in parallel. To do this you need to specify a group name in JobBuilder.
+By default, all jobs will run in sequence. You can decide to create multiple queues and run job in parallel. To do this you need to specify a group name in `JobBuilder`.
 
 ```swift
 jobBuilder.group(name: "tweet")
