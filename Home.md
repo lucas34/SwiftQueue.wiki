@@ -1,4 +1,4 @@
-SwiftQueue built on top of Operation and OperationQueue. Support multiple queues with concurrent run, failure/retry, persistence and more.
+`SwiftQueue` is built on top of Operation and OperationQueue. Support multiple queues with concurrent run, failure/retry, persistence and more.
 
 ### Getting started
 SwiftQueue is available on CocoaPod repository.
