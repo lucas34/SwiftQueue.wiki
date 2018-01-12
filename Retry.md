@@ -1,5 +1,22 @@
-onRetry(error: Error) will be called only if retryCount > 0. By default there is no retry. You can check for the error and decide.
+Jobs will only be retried by default, you will have to specify a retry count in `JobBuilder`.
 
-* RetryConstraint.retry Still want to retry
-* RetryConstraint.cancel No reason to actually retry
-* RetryConstraint.exponential(initial: 1) Exponential backoff
+```swift
+.retry(limit: .limited(5)) // Limit to 5 retry
+.retry(limit: .unlimited) // Retry until cancel
+```
+
+`SwiftQueue` will invoke your implementation of `onRetry` with the current error encountered. If the error is due to a constraint like `DeadlineError` or `TaskAlreadyExist`. `onError` will NOT be called since there is no way for you to retry.
+
+```swift
+func onRetry(error: Error) -> RetryConstraint {
+    if error is RetryAble {
+        // Retry after a certain delay in Seconds
+        return RetryConstraint.delay(0)
+        // You can also specify an exponential back-off
+        return RetryConstraint.exponential(initial: 1)
+    } else {
+        // No retry, onRemoved will be called
+        return RetryConstraint.cancel
+    }
+}
+```
